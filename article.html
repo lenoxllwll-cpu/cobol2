@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Dinossauro que Sustenta o Sistema Financeiro do Mundo</title>
+  <meta name="description" content="Existe uma linguagem de programação criada em 1959 que ainda move bilhões de dólares por dia. Antes que você ache que isso não tem nada a ver com você, pense de novo." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: '#005CA5', accent: '#EFCE00' } } }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/input.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #e5e5e5;
+    }
+
+    .reading-width { max-width: 700px; margin-left: auto; margin-right: auto; }
+
+    .sep {
+      border: none;
+      height: 1px;
+      background: #1f1f1f;
+      margin: 3.5rem 0;
+    }
+
+    .block-label {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: #005CA5;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .article-h2 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .article-h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #EFCE00;
+      margin-bottom: 0.5rem;
+    }
+
+    .article-body-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #c5c5c5;
+    }
+
+    .impact {
+      border-left: 4px solid #EFCE00;
+      padding: 1rem 1.25rem;
+      background: #111;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .impact p {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #EFCE00;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .prefacio-box {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .code-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+    }
+
+    pre {
+      border-radius: 0 0 8px 8px;
+      overflow-x: auto;
+      padding: 1.25rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .stat-card {
+      border-radius: 12px;
+      padding: 1.25rem;
+      background: #111;
+      border: 1px solid #1f1f1f;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #EFCE00;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.25rem;
+    }
+
+    .micro-cta {
+      background: linear-gradient(135deg, #005CA5 0%, #003d73 100%);
+      border-radius: 12px;
+      padding: 1.5rem;
+      color: #fff;
+    }
+
+    .cta-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #EFCE00;
+      color: #0a0a0a;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+    }
+
+    .cta-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(239, 206, 0, 0.25);
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #2a2a2a;
+      color: #666;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.875rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+      width: 100%;
+    }
+
+    .cta-secondary:hover { border-color: #555; color: #aaa; }
+
+    #scroll-top { transition: opacity 0.3s ease; }
+    #scroll-top.opacity-0 { pointer-events: none; }
+  </style>
+</head>
+
+<body class="font-sans">
+
+  <!-- ======================================================
+       HEADER FIXO
+       ====================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 flex items-center px-4 py-3"
+    style="background: rgba(10,10,10,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid #1a1a1a;">
+    <div class="reading-width w-full px-0">
+      <span class="text-xs font-bold tracking-widest uppercase" style="color: #EFCE00;">ARTIGO</span>
+    </div>
+  </header>
+
+  <!-- ======================================================
+       ARTIGO
+       ====================================================== -->
+  <main class="pt-20 pb-24 px-4">
+    <div class="reading-width">
+
+      <!-- ================================================
+           BLOCO 1 — HERO
+           ================================================ -->
+      <section id="hero" class="pt-10 pb-2">
+
+        <div class="mb-6">
+          <span class="block-label">Artigo</span>
+        </div>
+
+        <h1 class="article-h1 mb-6">
+          Existe um dinossauro segurando parte do sistema financeiro do mundo.
+        </h1>
+
+        <p class="text-lg font-semibold mb-2" style="color: #888;">
+          Você pode nunca ter ouvido falar disso.
+        </p>
+        <p class="article-body-text mb-8">
+          Mas você depende desse dinossauro para sobreviver todos os dias. E antes que você pense "por que diabos um dinossauro seria importante?" a resposta é simples: Ele está ligado ao seu emprego e à sua conta bancária dentre outras coisas importantes que envolvem transações.
+        </p>
+
+        <!-- Prefácio -->
+        <div class="prefacio-box mb-8">
+          <p class="text-xs font-bold tracking-widest uppercase mb-3" style="color: #555;">Prefácio</p>
+          <p class="article-body-text mb-4">
+            Só chegou até aqui quem já me conhece então não preciso me apresentar. Por que eu criei esse artigo falando sobre programação? Não, eu não quero te vender um curso sobre programação, mas sim te passar uma falha no mercado que poucos estão olhando.
+          </p>
+          <p class="article-body-text mb-4">
+            Na minha call de ontem com o Dev que está fazendo o meu Gateway, entramos neste assunto sobre a base que sustenta quase toda a estrutura financeira do mundo inteiro. Daí ele começou a falar do Cobol. Ele obviamente é fluente nessa linguagem dentre outras, então tem currículo e base em falar sobre o assunto.
+          </p>
+          <p class="article-body-text mb-4">
+            Eu entendia o básico, mas de fato, ficar ali quase uma hora só falando de cobol, a importância dele para o mundo e a escassez de mão de obra nessa área, me deixou com uma pulga atrás da orelha.
+          </p>
+          <p class="article-body-text mb-4">
+            Foi por isso que escrevi esse artigo, para dar luz à sua cabeça através da minha lanterna (lá ele kkkk)
+          </p>
+          <p class="article-body-text">
+            Brincadeiras à parte. Agora vamos entrar na parte séria do assunto.
+          </p>
+        </div>
+
+        <p class="article-body-text mb-8">
+          A internet te ensinou a olhar sempre pro que é novo, bonito, escalável e fácil de entender. Só esqueceu de te contar uma coisa: muito dinheiro continua escondido em problema velho, chato e que quase ninguém quer encostar.
+        </p>
+
+        <!-- Microchamada -->
+        <div class="micro-cta">
+          <p class="font-bold text-base leading-relaxed">
+            E é aqui que entra o ponto chave do artigo: uma linguagem antiga, feia, ignorada e ainda absurdamente relevante.
+          </p>
+        </div>
+
+      </section>
+
+      <hr class="sep" />
+
+      <!-- ================================================
+           BLOCO 2 — FATOS SOBRE COBOL
+           ================================================ -->
+      <section>
+
+        <span class="block-label">O Dinossauro</span>
+
+        <h2 class="article-h2 mb-6">
+          Você já ouviu falar em COBOL?
+        </h2>
+
+        <!-- Logo COBOL -->
+        <div class="mb-8">
+          <img
+            src="https://logowik.com/content/uploads/images/cobol9781.logowik.com.webp"
+            alt="Logo oficial do COBOL"
+            class="mx-auto"
+            style="max-height: 160px; width: auto; border-radius: 10px;"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="article-body-text space-y-4 mb-8">
+          <p>Provavelmente não. E tá tudo bem. A maioria só conhece python, javascript e olhe lá.</p>
+          <p>
+            COBOL é uma linguagem de programação criada em <strong style="color:#EFCE00;">1959</strong>.
+          </p>
+          <p>
+            Sim, 1959. Uma linguagem tão antiga que o símbolo dela é um dinossauro (<strong>Triceratops</strong>). E, pela primeira vez, o meme faz sentido.
+          </p>
+          <p>
+            O ponto curioso é que, mesmo sendo velha pra cacete, ela ainda está ligada a sistemas críticos usados por grandes instituições governamentais, mas principalmente no setor financeiro.
+          </p>
+          <p>
+            Em português claro: enquanto a galera paga de futurista no feed com claude code, muita coisa importante ainda roda em estruturas que nasceram bem antes desse fliperama de IA virar moda.
+          </p>
+        </div>
+
+        <!-- Gráfico: Idade do COBOL -->
+        <div class="chart-wrap mb-8" style="background:#111; border:1px solid #1f1f1f; border-radius:12px; padding:1rem 1rem 0.5rem;">
+          <p class="text-xs font-semibold uppercase tracking-widest mb-1" style="color:#555;">Idade da linguagem</p>
+          <div id="chart-cobol-age"></div>
+        </div>
+
+        <div class="impact">
+          <p>O mundo moderno adora parecer novo.<br/>O problema é que a base dele, continua velha.</p>
+        </div>
+
+      </section>
+
+      <hr class="sep" />
+
+      <!-- ================================================
+           BLOCO 3 — SISTEMAS LEGADOS
+           ================================================ -->
+      <section>
+
+        <span class="block-label">O Problema Invisível</span>
+
+        <h2 class="article-h2 mb-6">
+          O front end pode parecer moderno, mas o back end nem tanto.
+        </h2>
+
+        <div class="article-body-text space-y-4 mb-8">
+          <p>
+            A maioria dos bancos "exceto os 100% digitais" são iguais a carros visualmente novos por fora, porém com motor e mecânica velha por baixo. Imagine um jetta gli 2025 com o motor de um voyage 2010 por baixo do capô. É tipo isso!
+          </p>
+          <p>
+            Quando você abre um app de banco, faz um PIX, consulta saldo ou movimenta dinheiro, a interface parece limpa, rápida e se modifica às vezes a cada atualização para ter cara de atual.
+          </p>
+          <p>
+            Só que por trás, em muitos casos, existe uma estrutura antiga, pesada e constantemente remendada ao longo de décadas.
+          </p>
+          <p>Esses são os chamados <strong style="color:#EFCE00;">sistemas legados</strong>.</p>
+          <p>E não, legado não significa "inútil".</p>
+          <p>
+            Na prática, significa: algo velho, crítico, difícil de substituir e perigoso de mexer sem saber exatamente o que está fazendo.
+          </p>
+          <p>Banco grande não troca infraestrutura sensível como quem troca tema de site no WordPress.</p>
+          <p>
+            Qualquer ajuste errado pode gerar problema em operação, segurança e gerar um colapso financeiro mundial.
+          </p>
+          <p>Então o que acontece?</p>
+          <p>Empresas mantêm, adaptam, modernizam por camadas e empurram o sistema adiante.</p>
+          <p>Não porque amam o passado.</p>
+          <p>Porque quebrar tudo e começar do zero seria o mesmo que saltar sem paraquedas.</p>
+        </div>
+
+        <div class="impact">
+          <p>
+            É por isso que tecnologia antiga não some só porque ficou velha. Ela continua viva quando o custo de arrancar ela dali é maior que o desconforto de mantê-la respirando.
+          </p>
+        </div>
+
+      </section>
+
+      <hr class="sep" />
+
+      <!-- ================================================
+           BLOCO 4 — A OPORTUNIDADE APARENTE
+           ================================================ -->
+      <section>
+
+        <span class="block-label">A Oportunidade</span>
+
+        <h2 class="article-h2 mb-6">
+          E é justamente aí que muita oportunidade nasce
+        </h2>
+
+        <div class="article-body-text space-y-4 mb-8">
+          <p>Agora pensa comigo.</p>
+          <p>Se existe uma base crítica antiga...</p>
+          <p>Se essa base ainda importa...</p>
+          <p>E se pouca gente quer estudar, manter ou trabalhar com isso...</p>
+          <p>Então você já consegue enxergar a lógica.</p>
+          <p>
+            Boa parte das oportunidades mais ignoradas do mercado nasce exatamente onde a massa não quer entrar.
+          </p>
+          <p>Todo mundo quer o sexy.<br/>Quase ninguém quer o funcional.</p>
+          <p>Todo mundo corre atrás do que parece futuro.<br/>Quase ninguém olha pro que ainda sustenta o presente.</p>
+          <p>
+            E isso cria um padrão curioso: quanto mais chato, menos disputado. Quanto menos disputado, maior a chance de existir demanda escondida.
+          </p>
+          <p>Não estou dizendo que COBOL é o bilhete premiado da programação.</p>
+          <p>
+            Estou dizendo que o mercado costuma pagar melhor do que parece por problemas que ninguém quer resolver.
+          </p>
+        </div>
+
+        <div class="impact">
+          <p>
+            Às vezes o dinheiro não está onde todo mundo está olhando. Está onde todo mundo sente preguiça de entrar.
+          </p>
+        </div>
+
+      </section>
+
+      <hr class="sep" />
+
+      <!-- ================================================
+           BLOCO 5 — O BANHO DE REALIDADE
+           ================================================ -->
+      <section>
+
+        <span class="block-label">O Banho de Realidade</span>
+
+        <h2 class="article-h2 mb-4">
+          Só que calma. Antes de você sair por aí gritando que descobriu uma mina de ouro você precisa cair na real...
+        </h2>
+
+        <!-- Imagem de capa -->
+        <div class="mb-8">
+          <img
+            src="https://img.freepik.com/fotos-premium/voo-de-astronauta-caindo-no-planeta-descoberta-novo-universo-solidao-de-um-cosmonauta-no-espaco-sem-peso-entre-estrelas-e-galaxias-renderizacao-3d_91497-10431.jpg"
+            alt="Astronauta caindo no espaço — banho de realidade"
+            class="w-full"
+            style="border-radius:10px; max-height: 380px; object-fit: cover;"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="article-body-text space-y-4 mb-8">
+          <p>É aqui que a fantasia começa a apanhar da realidade.</p>
+          <p>Porque sim, a tese pode fazer sentido. Sim, pode existir demanda. Sim, pode haver espaço num mercado que pouca gente quer entrar.</p>
+          <p>
+            Todo mundo quer algo garantido, estabilidade, dinheiro caindo na conta todo mês, eu sei, isso traz paz e segurança. Mas a troco de que você pode conseguir isso?
+          </p>
+          <p>
+            Você precisa transformar isso em caminho viável, e esse caminho tem uma boa distância. E é justamente nessa distância que muita gente quebra a cara.
+          </p>
+          <p>No caso do COBOL, o problema não é só "aprender uma linguagem antiga". O problema é o pacote que vem grudado no dinossauro.</p>
+        </div>
+
+        <!-- Imagem COBOL programming -->
+        <div class="mb-8">
+          <img
+            src="https://st.depositphotos.com/9233766/54715/i/450/depositphotos_547159052-stock-photo-cobol-programming-language-software-development.jpg"
+            alt="COBOL — linguagem de programação"
+            class="w-full"
+            style="border-radius:10px; object-fit: cover; max-height: 260px;"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Desafios -->
+        <div class="space-y-8 mb-8">
+
+          <!-- Desafio 1 -->
+          <div>
+            <h3 class="article-h3">1. Muito do material relevante não está mastigado em português</h3>
+            <p class="article-body-text">
+              Você até encontra vídeos, posts soltos e um ou outro conteúdo introdutório. O problema começa quando tenta sair da superfície. Aí a coisa afunila.
+            </p>
+            <p class="article-body-text mt-3">
+              Grande parte da documentação, fóruns, discussões mais técnicas e materiais realmente úteis estão disponíveis apenas em inglês. Então não é só "ser bom em tradução automática". É conseguir ler, interpretar contexto técnico e não travar quando o material ficar mais seco, mais direto e menos didático.
+            </p>
+            <p class="article-body-text mt-3">
+              Pra quem já tem dificuldade com conteúdo técnico em português, em inglês a porrada vem dobrada.
+            </p>
+          </div>
+
+          <!-- Desafio 2 -->
+          <div>
+            <h3 class="article-h3">2. Lógica de programação aqui não é opção, é obrigação.</h3>
+            <p class="article-body-text">
+              Tem gente que entra em qualquer assunto de tecnologia achando que vai decorar meia dúzia de comandos e pronto. Com COBOL, essa mentalidade tende a morrer na primeira linha de código.
+            </p>
+            <p class="article-body-text mt-3">
+              Você precisa entender fluxo, condição, estrutura, regras, entrada, saída, processamento e organização de código. Mesmo que a linguagem tenha sintaxe própria e um estilo mais antigo, ela continua exigindo raciocínio lógico.
+            </p>
+            <p class="article-body-text mt-3">
+              Ou seja: se a sua relação com programação até hoje foi só copiar código do claude e fazer deploy, esse caminho pode ficar bem mais travado pra você, ou quase impossível.
+            </p>
+          </div>
+
+          <!-- Desafio 3 -->
+          <div>
+            <h3 class="article-h3">3. Ter algum contato prévio com código muda bastante o jogo</h3>
+            <p class="article-body-text">
+              Não precisa ser um gênio da computação nem um veterano de back-end. Mas já ter encostado em HTML, JavaScript, Python, lógica básica ou qualquer outra linguagem ajuda muito.
+            </p>
+            <p class="article-body-text mt-3">
+              Por quê? Porque quem já passou pela dor inicial da programação sofre menos com termos, estrutura mental e resolução de problema.
+            </p>
+            <p class="article-body-text mt-3">
+              Já quem está entrando cru, sem nunca ter lidado com variável, condição, rotina, erro ou leitura de código, vai enfrentar duas guerras ao mesmo tempo: aprender programação e aprender COBOL. Aí é pedir pra levar nocaute.
+            </p>
+          </div>
+
+          <!-- Desafio 4 -->
+          <div>
+            <h3 class="article-h3">4. A curva de aprendizado não entrega dopamina rápida</h3>
+            <p class="article-body-text">
+              Esse talvez seja o ponto que mais espanta gente acostumada com internet.
+            </p>
+            <p class="article-body-text mt-3">
+              Hoje a galera entra em qualquer área esperando recompensa instantânea: tutorial rápido, resultado rápido, validação rápida, dinheiro rápido. Só que COBOL não tem essa embalagem sedutora.
+            </p>
+            <p class="article-body-text mt-3">
+              "Ah mais é só jogar no claude code que ele resolve." Meu amigo, instituições sérias como bancos e governos têm nojo de você que só entende vibe code. E obviamente eles não confiaram em uma IA para reescrever um sistema tão delicado como esse, nem agora e nem daqui a 10 anos eu presumo.
+            </p>
+            <p class="article-body-text mt-3">
+              Sem falar que o processo de recrutamento é duro, mais técnico e menos estimulante no começo. Você não vai ter aquela sensação de "caraca, em 3 dias já me virei o tony stark dos bancos". Pelo contrário. Em muitos momentos, a percepção inicial pode ser de lentidão, estranheza e pouca recompensa visível.
+            </p>
+            <p class="article-body-text mt-3">
+              E isso elimina muita gente não por incapacidade, mas por ansiedade.
+            </p>
+          </div>
+
+          <!-- Desafio 5 -->
+          <div>
+            <h3 class="article-h3">5. O caminho inteiro é pouco glamouroso, e isso afasta quase todo mundo</h3>
+            <p class="article-body-text">
+              Vamos falar a real: boa parte das pessoas não quer oportunidade. Quer narrativa bonita pra contar pra si mesma. Quer sentir que entrou num mercado moderno, empolgante, comentado, cheio de comunidade, memes e validação social.
+            </p>
+            <p class="article-body-text mt-3">
+              COBOL não oferece esse teatrinho. Não tem aura de startup, não tem fandom barulhento e não tem apelo visual pra vender sonho.
+            </p>
+            <p class="article-body-text mt-3">
+              É um caminho que tende a parecer chato, antigo, técnico e silencioso. Só que justamente por isso ele filtra. E mercado que filtra demais quase sempre espanta a massa, mas paga bem!
+            </p>
+            <p class="article-body-text mt-3">
+              Isso pode ser bom como lógica de oportunidade, mas ruim pra quem depende de entusiasmo superficial pra continuar estudando.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Comparação de código -->
+        <div class="mb-6">
+          <p class="article-body-text mb-4">
+            Veja só esse exemplo, a famosa frase "Hello world" em Python (A queridinha dos Juniors):
+          </p>
+
+          <!-- Python -->
+          <div class="mb-4" style="border-radius:10px; overflow:hidden; border:1px solid #1f1f1f;">
+            <div class="code-label flex items-center gap-2" style="background:#1a2a1a; color:#22c55e;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Python — 1 linha
+            </div>
+            <pre style="background:#0d1a0d; color:#86efac;">print("Hello, World!")</pre>
+          </div>
+
+          <p class="article-body-text mb-4">Agora veja isso em COBOL:</p>
+
+          <!-- COBOL -->
+          <div class="mb-4" style="border-radius:10px; overflow:hidden; border:1px solid #2a2000;">
+            <div class="code-label flex items-center gap-2" style="background:#2a2000; color:#EFCE00;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              COBOL — 6 linhas
+            </div>
+            <pre style="background:#1a1400; color:#fde68a;">   IDENTIFICATION DIVISION.
+   PROGRAM-ID. HELLOWORLD.
+  *
+   PROCEDURE DIVISION.
+       DISPLAY 'Hello World'.
+       STOP RUN.</pre>
+          </div>
+
+          <p class="article-body-text">
+            Convenhamos não é tão ruim quanto parece, existem linguagens piores, mas percebe-se que COBOL é uma linguagem 10x mais verbosa que Python. Imagine isso scriptando sistemas financeiros.
+          </p>
+        </div>
+
+        <!-- Gráfico: Verbosidade -->
+        <div class="chart-wrap mb-8" style="background:#111; border:1px solid #1f1f1f; border-radius:12px; padding:1rem 1rem 0.5rem;">
+          <p class="text-xs font-semibold uppercase tracking-widest mb-1" style="color:#555;">Python vs COBOL — linhas de código</p>
+          <div id="chart-verbosity"></div>
+        </div>
+
+        <!-- Exemplo real de ganhos -->
+        <div class="prefacio-box mb-6">
+          <p class="text-xs font-bold tracking-widest uppercase mb-3" style="color:#555;">Caso Real — Pix 2020</p>
+          <p class="article-body-text mb-3">
+            Quer um exemplo real? Em <strong style="color:#EFCE00;">16 de novembro de 2020</strong> houve uma corrida generalizada entre os bancos em busca de programadores COBOL. O Pix tinha entrado em vigor, então os bancos tinham que fazer uma atualização de emergência em todo sistema bancário para enquadrar e validar o pix e suas funcionalidades.
+          </p>
+          <p class="article-body-text mb-3">
+            Resumindo: O cara com quem eu falei ontem foi um dos "sortudos" recrutados na época. E na janela de 128 dias em que ele trabalhou junto com outros devs ajudando a implementar este sistema de urgência ele recebia cerca de R$250 reais por hora trabalhada.
+          </p>
+          <p class="article-body-text">
+            Matemática básica: foram 128 dias úteis de segunda a sexta trabalhando 8 horas. Por dia o maluco ganhava cerca de R$2.000 reais. Por mês (exceto fins de semana) 250 x 22 = 44.000 — foram exatos <strong style="color:#EFCE00;">R$44.000 reais por mês</strong>. No total ele recebeu nesses 128 dias algo em torno de <strong style="color:#EFCE00;">R$256.000 mil reais</strong>.
+          </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-3 mb-8">
+          <div class="stat-card">
+            <div class="stat-value">R$250</div>
+            <div class="stat-label">Por hora</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">R$2k</div>
+            <div class="stat-label">Por dia</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">R$44k</div>
+            <div class="stat-label">Por mês</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">R$256k</div>
+            <div class="stat-label">Total (128 dias)</div>
+          </div>
+        </div>
+
+        <!-- Gráfico: Ganhos -->
+        <div class="chart-wrap mb-8" style="background:#111; border:1px solid #1f1f1f; border-radius:12px; padding:1rem 1rem 0.5rem;">
+          <p class="text-xs font-semibold uppercase tracking-widest mb-1" style="color:#555;">Remuneração do dev COBOL — emergência Pix 2020</p>
+          <div id="chart-earnings"></div>
+        </div>
+
+        <!-- Contexto das linguagens -->
+        <div class="article-body-text space-y-4 mb-8">
+          <p>
+            "Porra tio mais é muito dinheiro se fosse assim todo programador já estaria rico." Aí que você se engana. Se você pensou isso, é a prova de que você não entende nada sobre programação.
+          </p>
+          <p>
+            No mundo existem mais de <strong style="color:#EFCE00;">1.300 linguagens de programação</strong>, cada uma com área ou setor de mercado específico. Mas atualmente cerca de <strong style="color:#EFCE00;">50 linguagens</strong> apenas são amplamente utilizadas no mundo todo. Ou seja, apenas <strong style="color:#EFCE00;">3,85%</strong> das linguagens têm sentido real pro nosso cotidiano. O resto fica naquilo que não temos acesso ou que não faz parte do nosso dia a dia.
+          </p>
+        </div>
+
+        <!-- Gráfico: Linguagens -->
+        <div class="chart-wrap mb-8" style="background:#111; border:1px solid #1f1f1f; border-radius:12px; padding:1rem 1rem 0.5rem;">
+          <p class="text-xs font-semibold uppercase tracking-widest mb-1" style="color:#555;">Das 1.300 linguagens existentes</p>
+          <div id="chart-languages"></div>
+        </div>
+
+        <div class="article-body-text space-y-4 mb-8">
+          <p>
+            Entendeu agora como uma linguagem de programação pode colocar dinheiro no seu bolso? Mas calma lá. Bancos geralmente são muito estáveis e raramente têm recrutamento de urgência. Mas nunca se sabe quando uma nova lei ou implementação pode surgir.
+          </p>
+          <p>
+            Então digamos que entender sobre COBOL pode ser a sua bomba nuclear caso alguma guerra financeira aconteça. Os bancos vão atrás de você porque você tem poder nas mãos. E vão te pagar muito bem por isso.
+          </p>
+          <p>
+            Mas como eu disse esses cenários são raros de acontecer, mas se acontecer, você será 1 em 1 milhão. É tipo chamar o Ronaldo fenômeno aos 35 do segundo tempo para decidir uma final da copa do mundo.
+          </p>
+        </div>
+
+        <div class="impact">
+          <p>
+            Nem toda oportunidade pouco falada foi feita para quem quer facilidade, velocidade e conforto. E esse detalhe muda tudo. Isso é pra quem realmente tende a ser persistente e casca grossa. O cara que entende essa linguagem é aquele que vai ser chamado quando o banco precisar de uma análise de sistema urgente e vai pagar uma grana preta por isso.
+          </p>
+        </div>
+
+      </section>
+
+      <hr class="sep" />
+
+      <!-- ================================================
+           BLOCO 6 — A VIRADA MENTAL
+           ================================================ -->
+      <section>
+
+        <span class="block-label">A Virada Mental</span>
+
+        <h2 class="article-h2 mb-6">
+          E talvez o ponto principal desse artigo nem seja COBOL
+        </h2>
+
+        <div class="article-body-text space-y-4 mb-8">
+          <p>Se você chegou até aqui, então já percebeu uma coisa que a internet quase nunca mostra com honestidade:</p>
+          <p>
+            <strong style="color:#EFCE00;">Nem toda oportunidade relevante parece moderna, excitante ou digna de post motivacional.</strong>
+          </p>
+          <p>
+            Às vezes, o dinheiro está escondido justamente no que parece velho, técnico, estranho ou ignorado demais para virar moda.
+          </p>
+          <p>E esse foi o papel do COBOL nesse texto.</p>
+          <p>Não como convite para você sair correndo atrás de material gringo e reinventar a própria vida amanhã.</p>
+          <p>Mas como uma espécie de tapa na cara intelectual.</p>
+          <p>
+            Pra te mostrar que <strong style="color:#EFCE00;">o mercado não premia só o que está em alta. Ele também premia o que continua sendo necessário enquanto quase todo mundo está ocupado demais seguindo a manada.</strong>
+          </p>
+          <p>E é aqui que mora a armadilha.</p>
+          <p>
+            Muita gente confunde <strong>descobrir uma possibilidade</strong> com <strong>ter condição real de executar essa possibilidade</strong>.
+          </p>
+          <p>Só que são coisas completamente diferentes.</p>
+          <p>Ver uma porta é fácil. Ter a chave, a base, o contexto e a disciplina para atravessar é outra história.</p>
+          <p>
+            E é nessa diferença que muita gente se perde. Fica pulando de oportunidade em oportunidade, de nicho em nicho, de tendência em tendência... sempre com a sensação de que "agora vai", quando na prática continua sem mecanismo, sem clareza e sem direção.
+          </p>
+          <p>No fim, o problema raramente é falta de caminho. O problema quase sempre é falta de estrutura para percorrer qualquer caminho direito.</p>
+        </div>
+
+        <div class="impact">
+          <p>Ideia interessante sem execução prática vira só mais uma forma bonita de se distrair da própria estagnação.</p>
+        </div>
+
+      </section>
+
+      <hr class="sep" />
+
+      <!-- ================================================
+           BLOCO 7 — REENQUADRAMENTO + CTA
+           ================================================ -->
+      <section>
+
+        <span class="block-label">A Pergunta Certa</span>
+
+        <h2 class="article-h2 mb-4">
+          Então a pergunta certa não é "qual oportunidade parece mais inteligente?"
+        </h2>
+
+        <!-- Imagem Mr. Robot -->
+        <div class="mb-6">
+          <img
+            src="https://updateordie.com/wp-content/uploads/2019/11/rami-malek-mr-robot1.jpg.webp"
+            alt="Mr. Robot — a pergunta certa"
+            class="w-full"
+            style="border-radius:10px; max-height:320px; object-fit:cover; object-position: top;"
+            loading="lazy"
+          />
+        </div>
+
+        <p class="text-lg font-bold mb-8" style="color:#EFCE00; line-height:1.5;">
+          A pergunta certa é: <span style="color:#fff;">qual delas você realmente consegue colocar pra rodar mais rápido sem se perder no meio do caminho?</span>
+        </p>
+
+        <div class="article-body-text space-y-4 mb-8">
+          <p>Porque oportunidade curiosa e oportunidade executável são duas coisas bem diferentes.</p>
+          <p>Uma alimenta o ego. A outra alimenta a conta bancária.</p>
+          <p>Uma te faz parecer visionário numa conversa. A outra exige operação no mundo real.</p>
+          <p>Uma parece incrível na teoria. A outra sobrevive ao atrito, ao cansaço, à dúvida e ao processo.</p>
+          <p>E aqui vale uma verdade simples que quase ninguém gosta de admitir:</p>
+          <p>
+            <strong style="color:#EFCE00;">Não é a oportunidade mais exótica que muda a vida da maioria. É a oportunidade que consegue sair da ideia e entrar em movimento em um curto espaço de tempo.</strong>
+          </p>
+          <p>
+            Principalmente para quem ainda está tentando construir base, previsibilidade e direção.
+          </p>
+          <p>
+            Porque quem precisa de resultado rápido não pode se dar ao luxo de viver eternamente seduzido pela próxima possibilidade "diferente".
+          </p>
+          <p>No fim, o que mais trava muita gente não é falta de mercado.</p>
+          <p>É começar sempre do zero. É improvisar demais. É montar operação com peça solta. É depender da própria empolgação para continuar.</p>
+          <p>E empolgação, como você já deve ter percebido, dura pouco. Estrutura dura mais.</p>
+          <p>
+            É exatamente por isso que eu construí a <strong style="color:#EFCE00;">Estrutura TJ</strong>. Não como mais uma ideia bonita. Mas como um mecanismo mais direto para quem precisa sair da confusão e entrar em operação com muito menos improviso.
+          </p>
+        </div>
+
+        <div class="impact mb-8">
+          <p>Quem vive caçando a oportunidade perfeita geralmente só fica sofisticando a própria paralisia.</p>
+        </div>
+
+        <div class="article-body-text mb-8">
+          <p>
+            Agora preste atenção. Tem mais uma coisa com o mesmo potencial de ganhos, porém com curva de aprendizado muito menor, você não precisa colocar um dedo sequer em linha de código, só precisa ter tempo e capital pra fazer dar certo em poucos meses. Quer saber o que é?
+          </p>
+        </div>
+
+        <!-- CTAs -->
+        <div class="space-y-3">
+          <a
+            href="https://ecossistemadotiojack.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-main"
+          >
+            Bora descobrir
+            <svg class="ml-2 w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+
+          <a href="#hero" class="cta-secondary">
+            Não obrigado
+          </a>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Botão scroll to top -->
+  <button
+    id="scroll-top"
+    aria-label="Voltar ao topo"
+    class="opacity-0 fixed bottom-6 right-4 w-10 h-10 rounded-full flex items-center justify-center shadow-lg"
+    style="background:#005CA5; color:#fff;"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/article-charts.js"></script>
+
+  <script>
+    (function () {
+      var scrollBtn = document.getElementById('scroll-top');
+      window.addEventListener('scroll', function () {
+        if (!scrollBtn) return;
+        if (window.scrollY > 400) {
+          scrollBtn.classList.remove('opacity-0');
+        } else {
+          scrollBtn.classList.add('opacity-0');
+        }
+      });
+      if (scrollBtn) {
+        scrollBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

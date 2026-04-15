@@ -1,0 +1,154 @@
+/* ============================================================
+   Custom Styles - COBOL Article Project
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Imagens com bordas arredondadas sutis ---- */
+img {
+  border-radius: 10px;
+  max-width: 100%;
+  display: block;
+}
+
+/* ---- Animação de entrada das etapas ---- */
+.step-enter {
+  animation: stepFadeIn 0.35s ease forwards;
+}
+
+@keyframes stepFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Barra de progresso ---- */
+.progress-bar-fill {
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Cards de opção (etapas 2 e 3) ---- */
+.option-card {
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-card:active {
+  transform: scale(0.985);
+}
+
+.option-card.selected {
+  border-color: #005CA5 !important;
+  background-color: #EBF4FF !important;
+  color: #005CA5 !important;
+}
+
+.dark .option-card.selected {
+  background-color: #0e2035 !important;
+  border-color: #005CA5 !important;
+  color: #EFCE00 !important;
+}
+
+/* ---- Countdown SVG ring ---- */
+.countdown-ring {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+#countdown-circle {
+  transition: stroke-dashoffset 1s linear;
+}
+
+/* ---- Toggle de tema ---- */
+.theme-btn {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ---- Artigo: largura de leitura confortável ---- */
+.article-body {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ---- Frase de impacto ---- */
+.impact-phrase {
+  border-left: 4px solid #005CA5;
+  padding: 1rem 1.25rem;
+}
+
+.dark .impact-phrase {
+  border-left-color: #EFCE00;
+}
+
+/* ---- Blocos de código ---- */
+.code-block {
+  font-family: 'Courier New', Courier, monospace;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ---- Separador de seção ---- */
+.section-divider {
+  border: none;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 3rem 0;
+}
+
+.dark .section-divider {
+  background: #1f1f1f;
+}
+
+/* ---- Label de seção ---- */
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ---- Chart container ---- */
+.chart-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ---- Botões principais ---- */
+.btn-primary {
+  display: inline-block;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ---- Inputs ---- */
+input[type="text"],
+input[type="tel"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ---- Scroll to top ---- */
+#scroll-top {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#scroll-top.hidden-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:/Users/natan/Desktop/COBOL/content/assets/js\")",
+      "Bash(mkdir -p \"C:/Users/natan/Desktop/COBOL/content/assets/css\")"
+    ]
+  }
+}
